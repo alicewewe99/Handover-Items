@@ -22,7 +22,7 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
     link.download = `交班事項_${today}.png`;
     link.href = imageSrc;
     link.click();
-    onShowAlert('📥 刺蝟小幫手已為您下載好交班圖片！', 'hedgehog');
+    onShowAlert('📥 刺蝟老師已為您下載好黑板交班圖片！', 'hedgehog');
   };
 
   const handleCopyImage = async () => {
@@ -34,7 +34,7 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
         await navigator.clipboard.write([
           new ClipboardItem({ 'image/png': blob }),
         ]);
-        onShowAlert('📋 圖片已複製到您的剪貼簿！可直接貼上至 LINE 或通訊軟體', 'hedgehog');
+        onShowAlert('📋 黑板圖片已複製到剪貼簿！可直接貼上至 LINE 或通訊軟體', 'hedgehog');
       } else {
         handleDownload();
       }
@@ -46,18 +46,12 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
   return (
     <div
       id="image-output-container"
-      className="w-full max-w-md mt-4 transition-all duration-300"
+      className="w-full mt-4 transition-all duration-200"
     >
-      <div
-        className="border-2 p-4 rounded-2xl text-center shadow-lg transition-all"
-        style={{
-          backgroundColor: '#fff8f0',
-          borderColor: '#f4a261',
-        }}
-      >
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#f4a261]/30">
-          <span className="text-[#d64045] text-xs font-bold flex items-center gap-1">
-            <span>✨</span> 成果圖片已生成
+      <div className="watercolour-card p-4 sm:p-5 text-center space-y-3">
+        <div className="flex items-center justify-between pb-2 border-b border-[#8a5128]/15">
+          <span className="text-[#4a3324] text-sm font-bold flex items-center gap-1.5">
+            <span>🍂</span> 黑板成果圖片已生成
           </span>
           <button
             id="btn-close-image-top"
@@ -66,45 +60,44 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
               playHapticEffect();
               onClose();
             }}
-            className="text-[#8d6e63] hover:text-[#d64045] p-1 rounded-lg hover:bg-[#f4a261]/20 transition-all"
+            className="text-[#785c47] hover:text-[#b8502c] min-w-[40px] min-h-[40px] rounded-xl hover:bg-[#b8502c]/10 transition-colors flex items-center justify-center cursor-pointer"
             aria-label="關閉"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-[#d64045] text-xs font-bold mb-3">
-          👇 長按圖片(手機) 或 右鍵(電腦) 即可快速分享或儲存圖片
+        <p className="text-[#8f3b1e] text-xs font-medium">
+          長按圖片（手機）或右鍵（電腦）即可快速分享或儲存圖片
         </p>
 
-        <div className="relative overflow-hidden rounded-xl border-2 border-[#e07a5f] shadow-lg mb-3 bg-[#fffdf9]">
+        <div className="relative overflow-hidden rounded-2xl border border-[#8a5128]/30 shadow-md bg-[#25382a]">
           <img
             id="final-display-img"
             src={imageSrc}
-            alt="交班事項"
+            alt="交班事項黑板圖片"
             className="w-full block select-all cursor-pointer"
           />
         </div>
 
         {/* Action Buttons for Image */}
-        <div className="grid grid-cols-2 gap-2 mb-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             id="btn-download-image"
             type="button"
             onClick={handleDownload}
-            className="btn-store text-white py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
+            className="btn-rust min-h-[44px] px-3 py-2 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-4 h-4" />
             <span>直接下載圖片</span>
           </button>
           <button
             id="btn-copy-image"
             type="button"
             onClick={handleCopyImage}
-            className="btn-store text-white py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm"
-            style={{ backgroundColor: '#81b29a', borderColor: '#a3c4bc' }}
+            className="btn-moss min-h-[44px] px-3 py-2 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Copy className="w-3.5 h-3.5" />
+            <Copy className="w-4 h-4" />
             <span>複製圖片檔案</span>
           </button>
         </div>
@@ -116,9 +109,9 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
             playHapticEffect();
             onClose();
           }}
-          className="w-full mt-1 text-xs text-[#5c4033] bg-[#f4a261]/20 hover:bg-[#f4a261]/35 px-3 py-2 rounded-xl border border-[#f4a261]/40 transition-all font-bold"
+          className="w-full min-h-[40px] text-xs text-[#4a3324] bg-[#f6efe2] hover:bg-[#e8dcc7] px-3 py-2 rounded-xl border border-[#8a5128]/20 transition-colors font-bold cursor-pointer"
         >
-          ✕ 關閉圖片預覽
+          關閉圖片預覽
         </button>
       </div>
     </div>

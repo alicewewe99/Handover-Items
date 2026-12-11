@@ -27,25 +27,26 @@ export const CustomModal: React.FC<CustomModalProps> = ({ modal, onClose }) => {
   return (
     <div
       id="custom-modal"
-      className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 transition-all duration-200"
+      className="fixed inset-0 bg-[#1f291e]/55 backdrop-blur-xs z-50 flex items-center justify-center p-4 transition-all duration-200"
       onClick={modal.type === 'confirm' ? undefined : handleCancel}
     >
       <div
         id="modal-box"
-        className="bg-[#fffdf9] border-4 p-6 rounded-3xl max-w-xs w-full text-center shadow-2xl space-y-4 animate-in fade-in zoom-in duration-200"
-        style={{ borderColor: '#e07a5f' }}
+        className="bg-[#faf5ea] border-2 border-[#8a5128]/45 p-6 rounded-3xl max-w-xs w-full text-center shadow-2xl space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div id="modal-icon" className="flex justify-center items-center">
           {modal.icon === 'hedgehog' ? (
-            <HedgehogMascot size={64} showHalo={true} />
+            <div className="border-2 border-[#8a5128]/30 rounded-2xl shadow-sm overflow-hidden">
+              <HedgehogMascot size={68} roundedClass="rounded-xl" />
+            </div>
           ) : (
-            <div className="text-4xl animate-bounce">{modal.icon || '🍓'}</div>
+            <div className="text-4xl">{modal.icon || '🍂'}</div>
           )}
         </div>
         <div
           id="modal-message"
-          className="text-[#2b2d42] text-base font-bold whitespace-pre-wrap leading-relaxed"
+          className="text-[#332419] text-base font-bold whitespace-pre-wrap leading-relaxed"
         >
           {modal.message}
         </div>
@@ -56,7 +57,7 @@ export const CustomModal: React.FC<CustomModalProps> = ({ modal, onClose }) => {
               id="btn-modal-cancel"
               type="button"
               onClick={handleCancel}
-              className="flex-1 py-2.5 rounded-xl text-sm font-bold bg-stone-100 hover:bg-stone-200 text-[#5c4033] border border-stone-300 transition-all"
+              className="flex-1 min-h-[44px] py-2 rounded-xl text-sm font-bold bg-[#efe6d6] hover:bg-[#e5d9c3] text-[#4a3324] border border-[#8a5128]/25 transition-colors cursor-pointer"
             >
               取消
             </button>
@@ -64,8 +65,7 @@ export const CustomModal: React.FC<CustomModalProps> = ({ modal, onClose }) => {
               id="btn-modal-confirm"
               type="button"
               onClick={handleConfirm}
-              className="flex-1 btn-store text-white py-2.5 rounded-xl text-sm font-bold bg-[#d64045] hover:bg-[#b73236]"
-              style={{ backgroundColor: '#d64045' }}
+              className="flex-1 btn-rust min-h-[44px] py-2 text-sm font-bold cursor-pointer"
             >
               確定執行
             </button>
@@ -75,7 +75,7 @@ export const CustomModal: React.FC<CustomModalProps> = ({ modal, onClose }) => {
             id="btn-modal-ok"
             type="button"
             onClick={handleCancel}
-            className="w-full btn-store text-white py-2.5 rounded-xl text-sm font-bold"
+            className="w-full btn-moss min-h-[44px] py-2 text-sm font-bold cursor-pointer"
           >
             確定好囉！
           </button>

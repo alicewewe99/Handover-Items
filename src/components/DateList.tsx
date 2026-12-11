@@ -1,7 +1,7 @@
 import React from 'react';
 import { HandoverDateItem } from '../types';
 import { getTodayString, playHapticEffect } from '../utils/date';
-import { Calendar, Plus, Trash2, X } from 'lucide-react';
+import { Calendar, Plus, X } from 'lucide-react';
 
 interface DateListProps {
   dates: HandoverDateItem[];
@@ -43,16 +43,15 @@ export const DateList: React.FC<DateListProps> = ({
   return (
     <div
       id="date-section-container"
-      className="space-y-3 bg-white/90 p-4 rounded-2xl border-2 shadow-sm backdrop-blur-sm transition-all"
-      style={{ borderColor: 'rgba(244, 162, 97, 0.45)' }}
+      className="watercolour-card space-y-3.5 p-4 sm:p-5 backdrop-blur-xs transition-all"
     >
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center gap-2">
         <label
           htmlFor="primary-date-input"
-          className="text-[#5c4033] text-sm font-bold flex items-center gap-1.5 cursor-default"
+          className="text-[#4a3324] text-sm font-bold flex items-center gap-2 cursor-default"
         >
-          <Calendar className="w-4 h-4 text-[#e07a5f]" />
-          <span>選擇日期 (可新增多個)</span>
+          <Calendar className="w-4 h-4 text-[#b8502c]" />
+          <span>選擇日期（可新增多個）</span>
         </label>
         <button
           id="btn-clear-dates"
@@ -61,7 +60,7 @@ export const DateList: React.FC<DateListProps> = ({
             playHapticEffect();
             onClearDates();
           }}
-          className="text-xs text-[#8d6e63] hover:text-[#d64045] transition-colors font-bold px-2 py-1 rounded-lg hover:bg-red-50"
+          className="text-xs text-[#6e5440] hover:text-[#b8502c] transition-colors font-bold px-2.5 min-h-[36px] rounded-lg hover:bg-[#b8502c]/10 whitespace-nowrap shrink-0 cursor-pointer"
         >
           重設為今日
         </button>
@@ -76,15 +75,14 @@ export const DateList: React.FC<DateListProps> = ({
               type="date"
               value={item.date}
               onChange={(e) => onUpdateDate(item.id, e.target.value)}
-              className="input-box p-2.5 text-[#2b2d42] cursor-pointer"
+              className="input-box px-3 min-h-[44px] text-[#332419] cursor-pointer tabular-nums"
             />
             <button
               id={`btn-remove-date-${item.id}`}
               type="button"
               onClick={() => handleRemove(item.id)}
               aria-label="刪除此日期"
-              className="text-[#8d6e63] hover:text-[#d64045] p-2.5 text-xs bg-white rounded-xl border font-bold hover:bg-stone-50 transition-all shrink-0 flex items-center justify-center"
-              style={{ borderColor: 'rgba(244, 162, 97, 0.4)' }}
+              className="text-[#785c47] hover:text-[#b8502c] min-w-[44px] min-h-[44px] bg-[#fffdf8] rounded-xl border border-[#8a5128]/25 font-bold hover:bg-[#b8502c]/8 transition-colors shrink-0 flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -92,8 +90,8 @@ export const DateList: React.FC<DateListProps> = ({
         ))}
       </div>
 
-      {/* Quick selection chips & Add button */}
-      <div className="flex gap-2 pt-1">
+      {/* Quick selection buttons & Add button */}
+      <div className="flex flex-wrap gap-2 pt-0.5">
         <button
           id="btn-quick-today"
           type="button"
@@ -103,7 +101,7 @@ export const DateList: React.FC<DateListProps> = ({
               playHapticEffect();
             }
           }}
-          className="text-xs px-2.5 py-1.5 bg-[#f4a261]/15 hover:bg-[#f4a261]/25 text-[#7c4d32] rounded-lg border border-[#f4a261]/30 font-medium transition-all"
+          className="text-xs px-3 min-h-[40px] bg-[#b8502c]/10 hover:bg-[#b8502c]/18 text-[#8f3b1e] rounded-xl border border-[#b8502c]/25 font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           設首項為今天
         </button>
@@ -111,7 +109,7 @@ export const DateList: React.FC<DateListProps> = ({
           id="btn-quick-tomorrow"
           type="button"
           onClick={() => handleAddQuickDate(1)}
-          className="text-xs px-2.5 py-1.5 bg-[#81b29a]/15 hover:bg-[#81b29a]/30 text-[#3c6652] rounded-lg border border-[#81b29a]/30 font-medium transition-all"
+          className="text-xs px-3 min-h-[40px] bg-[#466043]/10 hover:bg-[#466043]/18 text-[#364d34] rounded-xl border border-[#466043]/25 font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           + 新增明天
         </button>
@@ -124,14 +122,9 @@ export const DateList: React.FC<DateListProps> = ({
           playHapticEffect();
           onAddDate('');
         }}
-        className="w-full text-white py-2 rounded-xl text-sm font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
-        style={{
-          backgroundColor: '#81b29a',
-          borderColor: '#a3c4bc',
-          borderWidth: '2px',
-        }}
+        className="w-full btn-moss min-h-[44px] px-4 py-2 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
       >
-        <Plus className="w-4 h-4 stroke-[3]" />
+        <Plus className="w-4 h-4 stroke-[2.5]" />
         <span>新增日期</span>
       </button>
     </div>

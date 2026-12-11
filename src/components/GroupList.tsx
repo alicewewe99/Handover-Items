@@ -1,7 +1,7 @@
 import React from 'react';
 import { HandoverGroup } from '../types';
 import { playHapticEffect } from '../utils/date';
-import { Plus, Trash2, User, FileText, Sparkles } from 'lucide-react';
+import { Plus, Trash2, User, FileText } from 'lucide-react';
 
 interface GroupListProps {
   groups: HandoverGroup[];
@@ -46,12 +46,11 @@ export const GroupList: React.FC<GroupListProps> = ({
   return (
     <div
       id="group-section-container"
-      className="space-y-3 bg-white/90 p-4 rounded-2xl border-2 shadow-sm backdrop-blur-sm transition-all"
-      style={{ borderColor: 'rgba(244, 162, 97, 0.45)' }}
+      className="watercolour-card space-y-3.5 p-4 sm:p-5 backdrop-blur-xs transition-all"
     >
-      <div className="flex justify-between items-center">
-        <label className="text-[#5c4033] text-sm font-bold flex items-center gap-1.5 cursor-default">
-          <User className="w-4 h-4 text-[#e07a5f]" />
+      <div className="flex justify-between items-center gap-2">
+        <label className="text-[#4a3324] text-sm font-bold flex items-center gap-2 cursor-default">
+          <User className="w-4 h-4 text-[#b8502c]" />
           <span>姓名與交班事項</span>
         </label>
         <button
@@ -61,87 +60,80 @@ export const GroupList: React.FC<GroupListProps> = ({
             playHapticEffect();
             onAddGroup('', '');
           }}
-          className="text-xs text-[#e07a5f] hover:text-[#d64045] font-bold px-2 py-1 rounded-lg hover:bg-orange-50 transition-colors"
+          className="text-xs text-[#b8502c] hover:text-[#8f3b1e] font-bold px-2.5 min-h-[36px] rounded-lg hover:bg-[#b8502c]/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           + 新增一組
         </button>
       </div>
 
       {/* Group Items */}
-      <div id="group-list" className="space-y-3">
-        {groups.map((group, index) => (
+      <div id="group-list" className="space-y-4">
+        {groups.map((group) => (
           <div
             key={group.id}
             id={`group-item-${group.id}`}
-            className="group-item p-3.5 rounded-xl border-2 space-y-2 relative transition-all shadow-sm"
-            style={{
-              backgroundColor: '#fdf8f2',
-              borderColor: 'rgba(244, 162, 97, 0.35)',
-            }}
+            className="group-item pt-3 pb-1 border-t border-[#8a5128]/15 first:border-t-0 first:pt-0 space-y-3 relative"
           >
-            {/* Remove button */}
-            <button
-              id={`btn-remove-group-${group.id}`}
-              type="button"
-              onClick={() => handleRemove(group.id)}
-              className="absolute top-2.5 right-2.5 text-[#d64045] hover:text-red-700 text-xs bg-white px-2 py-1 rounded-lg border font-bold flex items-center gap-1 hover:bg-red-50 transition-all shadow-2xs"
-              style={{ borderColor: 'rgba(244, 162, 97, 0.4)' }}
-            >
-              <Trash2 className="w-3 h-3" />
-              <span>刪除</span>
-            </button>
-
-            {/* Name label & input */}
-            <div className="space-y-1">
+            <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor={`name-input-${group.id}`}
-                className="text-xs text-[#8d6e63] font-semibold flex items-center gap-1"
+                className="text-xs text-[#6e5440] font-bold flex items-center gap-1.5"
               >
-                <span>🧑🍳 填寫人 / 交接人員：</span>
+                <span>🦔 填寫人 / 交接人員</span>
               </label>
-              <input
-                id={`name-input-${group.id}`}
-                type="text"
-                value={group.name}
-                onChange={(e) => onUpdateGroup(group.id, 'name', e.target.value)}
-                placeholder="輸入姓名 (例如：小美、早班大華)"
-                className="input-box p-2.5 text-sm placeholder-[#b0a8a0]"
-              />
+
+              <button
+                id={`btn-remove-group-${group.id}`}
+                type="button"
+                onClick={() => handleRemove(group.id)}
+                className="text-[#b8502c] hover:text-[#8f3b1e] text-xs bg-[#fffdf8] px-2.5 min-h-[36px] rounded-lg border border-[#8a5128]/25 font-bold flex items-center gap-1 hover:bg-[#b8502c]/8 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>刪除</span>
+              </button>
             </div>
 
+            {/* Name input */}
+            <input
+              id={`name-input-${group.id}`}
+              type="text"
+              value={group.name}
+              onChange={(e) => onUpdateGroup(group.id, 'name', e.target.value)}
+              placeholder="輸入姓名（例如：小美、早班大華）"
+              className="input-box px-3 min-h-[44px] text-sm placeholder-[#9e8978]"
+            />
+
             {/* Task label & textarea */}
-            <div className="space-y-1 pt-1">
-              <div className="flex justify-between items-center">
-                <label
-                  htmlFor={`task-input-${group.id}`}
-                  className="text-xs text-[#8d6e63] font-semibold flex items-center gap-1"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#e07a5f]" />
-                  <span>交班事項說明：</span>
-                </label>
-              </div>
+            <div className="space-y-1.5">
+              <label
+                htmlFor={`task-input-${group.id}`}
+                className="text-xs text-[#6e5440] font-bold flex items-center gap-1.5"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#466043]" />
+                <span>交班事項說明</span>
+              </label>
               <textarea
                 id={`task-input-${group.id}`}
                 rows={3}
                 value={group.task}
                 onChange={(e) => onUpdateGroup(group.id, 'task', e.target.value)}
                 placeholder="輸入對應的交班事項、顧客交代、設備狀況或待辦..."
-                className="input-box p-2.5 text-sm placeholder-[#b0a8a0] resize-none"
+                className="input-box p-3 text-sm placeholder-[#9e8978] resize-y leading-relaxed"
               />
 
-              {/* Quick helper tag chips */}
+              {/* Quick helper buttons */}
               <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                <span className="text-[11px] text-[#8d6e63] flex items-center gap-0.5 select-none">
-                  <Sparkles className="w-3 h-3 text-[#f4a261]" /> 常用快捷：
+                <span className="text-[11px] text-[#785c47] font-medium mr-0.5 select-none">
+                  常用筆記：
                 </span>
                 {QUICK_TAGS.map((tag) => (
                   <button
                     key={tag}
                     type="button"
                     onClick={() => appendTagToTask(group.id, group.task, tag)}
-                    className="text-[11px] bg-white hover:bg-[#fff3e0] text-[#7c4d32] px-2 py-0.5 rounded-md border border-[#f4a261]/30 transition-all shadow-2xs hover:border-[#e07a5f]"
+                    className="text-xs bg-[#f6efe2] hover:bg-[#e8dcc7] text-[#4a3324] px-2.5 min-h-[34px] rounded-lg border border-[#8a5128]/20 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    +{tag}
+                    + {tag}
                   </button>
                 ))}
               </div>
@@ -158,9 +150,9 @@ export const GroupList: React.FC<GroupListProps> = ({
           playHapticEffect();
           onAddGroup('', '');
         }}
-        className="w-full text-white py-2.5 rounded-xl text-sm font-bold btn-store flex items-center justify-center gap-1.5 shadow-sm"
+        className="w-full btn-rust min-h-[44px] px-4 py-2 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer"
       >
-        <Plus className="w-4 h-4 stroke-[3]" />
+        <Plus className="w-4 h-4 stroke-[2.5]" />
         <span>新增一組 姓名與交班事項</span>
       </button>
     </div>

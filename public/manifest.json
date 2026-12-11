@@ -2,9 +2,9 @@
   "id": "/",
   "name": "交班事項小幫手",
   "short_name": "交班事項",
-  "description": "溫馨繽紛雜貨店風格的交班事項小幫手，刺蝟小幫手陪你輕鬆交班！",
-  "theme_color": "#e07a5f",
-  "background_color": "#fffdf9",
+  "description": "秋色水彩森林黑板風格的交班事項小幫手，刺蝟老師拿著粉筆陪你輕鬆記錄交班！",
+  "theme_color": "#3d523c",
+  "background_color": "#f7f1e3",
   "display": "standalone",
   "orientation": "portrait",
   "start_url": "/",
@@ -27,12 +27,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "/hedgehog-handover.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }

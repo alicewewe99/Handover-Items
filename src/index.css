@@ -2,60 +2,100 @@
 
 @layer base {
   body {
-    font-family: 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-    background: linear-gradient(135deg, #fdfbf7 0%, #f7f1e5 50%, #f4eee0 100%);
+    font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    background-color: #f7f1e3;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(240, 198, 126, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 86% 18%, rgba(114, 138, 99, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 78% 85%, rgba(184, 80, 44, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 14% 82%, rgba(145, 165, 122, 0.16) 0%, transparent 40%),
+      linear-gradient(160deg, #faf6ec 0%, #f5eddc 52%, #efe3cd 100%);
     min-height: 100vh;
-    color: #4a3b32;
+    color: #3a2a1e;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
+    text-wrap: balance;
   }
 }
 
-/* 繽紛雜貨店風格面板 (Vintage General Store Bulletin Board) */
-.store-board {
-  background-color: #fffdf9;
-  border: 6px solid #e07a5f;
-  border-radius: 24px;
-  color: #2b2d42;
-  box-shadow: 0 12px 30px rgba(224, 122, 95, 0.18), inset 0 0 15px rgba(244, 162, 97, 0.08);
-  background-image: radial-gradient(#f4f1de 15%, transparent 16%), radial-gradient(#f4f1de 15%, transparent 16%);
-  background-size: 20px 20px;
-  background-position: 0 0, 10px 10px;
+/* 秋色水彩森林大黑板 (Autumn Woodland Chalkboard) — pure hex/rgba for html2canvas safety */
+.woodland-chalkboard {
+  background-color: #25382a;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(255, 250, 232, 0.06) 0%, transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(18, 30, 22, 0.32) 0%, transparent 60%),
+    linear-gradient(145deg, #2b4131 0%, #223427 55%, #1b2a1f 100%);
+  border: 9px solid #8a5128;
+  border-radius: 22px;
+  color: #fbf7ed;
+  box-shadow:
+    inset 0 0 0 2px #b67b47,
+    inset 0 6px 18px rgba(10, 18, 12, 0.45),
+    0 14px 32px rgba(74, 47, 25, 0.18);
+}
+
+/* 溫暖水彩紙卡片 (Watercolour Paper Card) */
+.watercolour-card {
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(138, 81, 40, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(96, 62, 34, 0.07);
 }
 
 .input-box {
-  background: #ffffff;
-  border: 2px solid #f4a261;
-  color: #2b2d42;
-  border-radius: 14px;
+  background: #fffdf8;
+  border: 1.5px solid rgba(154, 101, 56, 0.35);
+  color: #332419;
+  border-radius: 12px;
   width: 100%;
   box-sizing: border-box;
   font-size: 15px;
-  transition: all 0.2s ease;
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .input-box:focus {
-  border-color: #e07a5f;
-  box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.2);
+  border-color: #b8502c;
+  box-shadow: 0 0 0 3px rgba(184, 80, 44, 0.16);
   outline: none;
 }
 
-.btn-store {
-  background: #e07a5f;
-  color: white;
-  border: 2px solid #f4a261;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+.btn-rust {
+  background-color: #b8502c;
+  color: #fffdf8;
+  border: 1px solid #963d1f;
   border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(224, 122, 95, 0.25);
+  box-shadow: 0 4px 12px rgba(184, 80, 44, 0.22);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-store:hover {
-  background: #d64045;
-  border-color: #e07a5f;
+.btn-rust:hover {
+  background-color: #a14322;
   transform: translateY(-1px);
 }
 
-.btn-store:active {
-  transform: scale(0.97);
+.btn-rust:active {
+  transform: scale(0.98);
+}
+
+.btn-moss {
+  background-color: #466043;
+  color: #fffdf8;
+  border: 1px solid #354b32;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(70, 96, 67, 0.22);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-moss:hover {
+  background-color: #395036;
+  transform: translateY(-1px);
+}
+
+.btn-moss:active {
+  transform: scale(0.98);
 }
 
 /* Custom scrollbar */
@@ -64,10 +104,17 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(244, 162, 97, 0.08);
+  background: rgba(138, 81, 40, 0.06);
 }
 ::-webkit-scrollbar-thumb {
-  background: #f4a261;
+  background: rgba(184, 80, 44, 0.38);
   border-radius: 4px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
